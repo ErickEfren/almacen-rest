@@ -1,0 +1,16 @@
+{
+  "name": "almacen-distribuido-rest",
+  "version": "2.0.0",
+  "description": "Inventario de una tienda repartido entre tres servidores REST que se reenvian pedidos, con una pagina web que habla con los nodos reales.",
+  "main": "iniciar.js",
+  "type": "commonjs",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node iniciar.js",
+    "nodo:N1": "node rest/nodo.js N1",
+    "nodo:N2": "node rest/nodo.js N2",
+    "nodo:N3": "node rest/nodo.js N3",
+    "web": "node web/servidor.js",
+    "cliente": "node rest/cliente.js"
+  }
+}

@@ -1,0 +1,25 @@
+x-nodos: &urls
+  N1_URL: http://n1:7001
+  N2_URL: http://n2:7002
+  N3_URL: http://n3:7003
+
+services:
+  n1:
+    build: .
+    command: node rest/nodo.js N1
+    environment: { <<: *urls, PORT: 7001 }
+  n2:
+    build: .
+    command: node rest/nodo.js N2
+    environment: { <<: *urls, PORT: 7002 }
+  n3:
+    build: .
+    command: node rest/nodo.js N3
+    environment: { <<: *urls, PORT: 7003 }
+  web:
+    build: .
+    command: node web/servidor.js
+    environment: { <<: *urls, PORT: 8080 }
+    ports:
+      - "8080:8080"
+    depends_on: [n1, n2, n3]

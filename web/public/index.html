@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Almacén distribuido REST</title>
+<link rel="stylesheet" href="estilos.css" />
+</head>
+<body>
+  <h1>Almacén distribuido REST</h1>
+  <p class="sub">Tres servidores reales, cada uno dueño de un producto. Puedes hacer un pedido entrando por cualquier nodo: si el producto no es suyo, el nodo lo reenvía a su dueño por HTTP y te devuelve la respuesta. Los datos se actualizan cada 2 segundos.</p>
+
+  <div class="panel">
+    <h2>Nodos</h2>
+    <div class="nodos" id="nodos"></div>
+    <p class="nota" id="notaControl"></p>
+  </div>
+
+  <div class="columnas">
+    <div class="panel">
+      <h2>Nuevo pedido</h2>
+      <form id="formulario">
+        <label>Entrar por<select id="entrada"></select></label>
+        <label>Producto<select id="producto"></select></label>
+        <label>Cantidad<input id="cantidad" type="number" min="1" max="1000" value="2" required /></label>
+        <label>Cliente<input id="cliente" type="text" maxlength="40" value="Ana" required /></label>
+        <div class="ancho"><button id="enviar" type="submit">Hacer pedido</button></div>
+      </form>
+      <div class="resultado" id="resultado"></div>
+    </div>
+
+    <div class="panel">
+      <h2>Buscar pedido</h2>
+      <form id="buscar">
+        <label>Preguntar a<select id="entradaBuscar"></select></label>
+        <label>Número de pedido<input id="idPedido" type="text" placeholder="N2-1" required /></label>
+        <div class="ancho"><button type="submit">Buscar</button></div>
+      </form>
+      <div class="resultado" id="resultadoBuscar"></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Pedidos de esta sesión</h2>
+    <div class="tabla" id="historial"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
